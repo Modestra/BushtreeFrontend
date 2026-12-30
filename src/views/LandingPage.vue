@@ -1,6 +1,5 @@
 <script setup>
-import landigCarousel from "../components/landig-carousel.vue";
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 import Galleria from "primevue/galleria";
 import img_flowerBed1 from "@assets/img/flowerbed-1.png";
 import img_flowerBed2 from "@assets/img/flowerbed-2.png";

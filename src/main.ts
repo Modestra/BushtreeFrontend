@@ -12,8 +12,6 @@ import "@css/vue-slider.css";
 const app = createApp(App);
 
 app.use(router);
-app.mount("#app");
-
 app.use(PrimeVue, {
   theme: {
     preset: Aura,
@@ -26,3 +24,4 @@ app.use(PrimeVue, {
 import Tooltip from "primevue/tooltip";
 
 app.directive("tooltip", Tooltip);
+app.mount("#app");

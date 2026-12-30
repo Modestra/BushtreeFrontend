@@ -1,4 +1,4 @@
-export const getFlowerSliceCountFromGardenID = (gardenID) => {
+export const getFlowerSliceCountFromGardenID = (gardenID, flowerCount = 0) => {
   // сейф-функция для кол-ва цветов в соответствии с картой цветника
   const sliceCounts = {
     sliceTo3: [4, 29, 32, 44],
@@ -31,5 +31,5 @@ export const getFlowerSliceCountFromGardenID = (gardenID) => {
   } else if (sliceCounts.sliceTo13.includes(gardenID)) {
     return 13;
   }
-  return flowersGeneratedList.value.length; // Вернуть целиком если нету обрезки подходящего кол-ва
+  return flowerCount;
 };

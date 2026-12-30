@@ -1,13 +1,7 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, rgb } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
-import { ref } from "vue";
-import img_placeholder from "@assets/img/placeholder_noimage.png";
 import { formatDescription } from "@utils/textRelated";
-import { getMediaImage, getMediaPipe } from "../services/media";
-
-import img_flowerBedPlaceholder from "@assets/img/flowerbedGen_default.png";
-const pic_garden = ref(img_flowerBedPlaceholder);
-const pic_gardenMap = ref(img_placeholder);
+import { getMediaPipe } from "../services/media";
 
 // Constants
 const FONT_SIZE = 14;
@@ -29,7 +23,6 @@ export const createAndDownloadPdf = async (
   gardenArrayToSend1,
   flowersGeneratedList1
 ) => {
-  try {
     // Загружаем шрифт с поддержкой русского языка, в данном случае это Microsoft Sans Serif
     const url2 =
       "https://db.onlinewebfonts.com/t/643e59524d730ce6c6f2384eebf945f8.ttf";
@@ -243,9 +236,6 @@ export const createAndDownloadPdf = async (
 
     const pdfBytes = await pdfDoc.save();
     downloadPdf(pdfBytes, FILE_NAME);
-  } catch (error) {
-    console.error("Error creating PDF:", error);
-  }
 };
 
 // Function to trigger the download of the PDF

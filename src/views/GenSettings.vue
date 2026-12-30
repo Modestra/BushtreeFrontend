@@ -25,7 +25,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2">
                     <div>
                       <input class="form-check-input" type="radio" name="lightnessradio" id="lightnessradio1"
-                        v-model="formDataOld.light" value="sun" />
+                        v-model="formData.light" value="sun" />
                     </div>
 
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="lightnessradio1"
@@ -37,7 +37,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2">
                     <div>
                       <input class="form-check-input" type="radio" name="lightnessradio" id="lightnessradio2"
-                        v-model="formDataOld.light" value="halfbody" />
+                        v-model="formData.light" value="halfbody" />
                     </div>
 
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="lightnessradio2"
@@ -49,7 +49,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2">
                     <div>
                       <input class="form-check-input" type="radio" name="lightnessradio" id="lightnessradio3"
-                        v-model="formDataOld.light" value="shadow" />
+                        v-model="formData.light" value="shadow" />
                     </div>
 
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="lightnessradio3"
@@ -68,7 +68,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2" style="max-width: 280px">
                     <div>
                       <input class="form-check-input" type="radio" name="wateringMode" id="wateringMode1"
-                        v-model="formDataOld.watering" value="often" />
+                        v-model="formData.watering" value="often" />
                     </div>
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="wateringMode1">
                       частый
@@ -84,7 +84,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2" style="max-width: 280px">
                     <div>
                       <input class="form-check-input" type="radio" name="wateringMode" id="wateringMode2"
-                        v-model="formDataOld.watering" value="welldone" />
+                        v-model="formData.watering" value="welldone" />
                     </div>
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="wateringMode2">
                       умеренный
@@ -99,7 +99,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2" style="max-width: 280px">
                     <div>
                       <input class="form-check-input" type="radio" name="wateringMode" id="wateringMode3"
-                        v-model="formDataOld.watering" value="rare" />
+                        v-model="formData.watering" value="rare" />
                     </div>
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="wateringMode3">
                       редкий
@@ -114,7 +114,7 @@
                   <div class="form-check d-flex justify-content-start align-items-center mb-2" style="max-width: 280px">
                     <div>
                       <input class="form-check-input" type="radio" name="wateringMode" id="wateringMode4"
-                        v-model="formDataOld.watering" value="dry" />
+                        v-model="formData.watering" value="dry" />
                     </div>
                     <label class="form-check-label h5 fw-normal m-0 px-1" for="wateringMode4">
                       сухой
@@ -179,8 +179,10 @@
               </div>
             </div>
             <div class="mt-5">
-              <Button class="px-4 py-2" type="submit" label="Сгенерировать" severity="secondary" :loading="loading"
-                @click="gardenSubmit"></Button>
+              <Button class="px-4 py-2" type="submit" label="Сгенерировать" severity="secondary" :loading="loading"></Button>
+              <p v-if="generationError" class="mt-3 mb-0 text-danger" role="alert">
+                {{ generationError }}
+              </p>
             </div>
           </div>
           <div>
@@ -202,13 +204,13 @@
               <div class="col">
                 <div class="h5 fw-normal">Начало:</div>
                 <div class="h6 fw-normal">
-                  {{ sliderMarks[formDataOld.period_bloosom_start].label }}
+                  {{ sliderMarks[Number(formData.period_bloosom_start)].label }}
                 </div>
               </div>
               <div class="col">
                 <div class="h5 fw-normal">Конец:</div>
                 <div class="h6 fw-normal">
-                  {{ sliderMarks[formDataOld.period_bloosom_end].label }}
+                  {{ sliderMarks[Number(formData.period_bloosom_end)].label }}
                 </div>
               </div>
             </div>
@@ -220,10 +222,10 @@
               <div class="d-flex justify-content-start align-items-center mb-2">
                 <label class="form-check-label h5 fw-normal m-0 px-1 align-text-top" for="lightnessradio1"
                   style="min-width: 100px">
-                  {{ generationResults_shadow[formDataOld.light].label }}
+                  {{ generationResults_shadow[formData.light].label }}
                 </label>
                 <div style="height: 100%">
-                  <img class="px-1 svgIcon_whiteFill" :src="generationResults_shadow[formDataOld.light].icon" alt="icon_lightIcon_1_sun" />
+                  <img class="px-1 svgIcon_whiteFill" :src="generationResults_shadow[formData.light].icon" alt="icon_lightIcon_1_sun" />
                 </div>
               </div>
             </div>
@@ -231,12 +233,12 @@
               <div class="h3 fw-normal pb-2 text-truncate">Режим полива</div>
               <div class="d-flex justify-content-start align-items-center mb-2" style="max-width: 224px">
                 <label class="form-check-label h5 fw-normal m-0 px-1" for="lightnessradio1" style="min-width: 64px">
-                  {{ generationResults_watering[formDataOld.watering].label }}
+                  {{ generationResults_watering[formData.watering].label }}
                 </label>
                 <img class="px-1 svgIcon_whiteFill" src="@assets/img/icon_note_circle.svg" alt="icon_lightIcon_1_sun"
                   v-tooltip.top="{
                     value:
-                      generationResults_watering[formDataOld.watering].label,
+                      generationResults_watering[formData.watering].label,
                     pt: {
                       text: 'bg-white text-black',
                     },
@@ -347,10 +349,10 @@
 </template>
 
 <script setup lang="ts">
-import { Ref, ref } from "vue";
+import { Ref, ref, watch } from "vue";
 import { postGarden } from "../services/flowers";
 import { postGetFlowersByGarden } from "../services/gardens";
-import { Flower, FlowerExcluded } from "../entities/flower";
+import { Flower } from "../entities/flower";
 import VueSlider from "vue-slider-component";
 import Button from "primevue/button";
 import Dialog from "primevue/dialog";
@@ -382,7 +384,7 @@ const generationDone = ref(false);
 const switchToGeneration = async () => {
   generationDone.value = !generationDone.value;
 };
-const sliderMarks : Ref<any> = ref({
+const sliderMarks: Ref<Record<number, { label: string }>> = ref({
   5: {
     label: "май",
   },
@@ -410,17 +412,19 @@ const garden_colors = [
   "розовый",
 ];
 
-const formDataOld: Ref<FlowerExcluded> = ref<FlowerExcluded>({
+const formData: Ref<Flower> = ref<Flower>({
   frost_resistance_zone: "1",
   light: "sun",
   watering: "often",
   period_bloosom_start: sliderValue.value[0].toString(),
   period_bloosom_end: sliderValue.value[1].toString(),
-})
-
-const formData: Ref<Flower> = ref<Flower>({
   color_main: "белый",
   color_other: "белый",
+});
+
+watch(sliderValue, ([start, end]) => {
+  formData.value.period_bloosom_start = start.toString();
+  formData.value.period_bloosom_end = end.toString();
 });
 
 const generationResults_shadow: ShadowResult = {
@@ -456,25 +460,45 @@ const generationResults_watering: WateringResult = {
   },
 };
 
-const flowerGeneratedResult: FlowerGenerated[] = [];
+const generationError = ref("");
 
-const gardenSubmit = () => {
+const gardenSubmit = async () => {
+  if (loading.value) return;
+
   loading.value = true;
-  postGarden(formData.value).then((resp) => {
-    loading.value = false;
+  generationError.value = "";
+
+  try {
+    const gardenResponse = await postGarden(formData.value);
+    const gardens: string[] = gardenResponse.data.gardens;
+
+    if (!gardens?.length) {
+      throw new Error("Сервер не вернул варианты цветника");
+    }
+
+    gardenId.value = gardens[getRandomInt(gardens.length)].toString();
+    pic_gardenMap.value = getMediaPipe("gardens", gardenId.value);
+    pic_garden.value = getMediaPipe("flowerbands", gardenId.value);
+
+    const flowersResponse = await postGetFlowersByGarden({ garden_id: gardenId.value });
+    if (!Array.isArray(flowersResponse.data.flowers)) {
+      throw new Error("Сервер не вернул список цветов");
+    }
+    const sliceCount = getFlowerSliceCountFromGardenID(
+      Number(gardenId.value),
+      flowersResponse.data.flowers.length,
+    );
+    flowersGeneratedList.value = flowersResponse.data.flowers.slice(0, sliceCount);
+
     scrollToTopSmoothly();
-    generationDone.value = true; 
-    gardenId.value = resp.data.gardens[getRandomInt(3)].toString()
-    pic_gardenMap.value = getMediaPipe("gardens", gardenId.value)
-    pic_garden.value = getMediaPipe('flowerbands', gardenId.value)
-    postGetFlowersByGarden({"garden_id": gardenId.value}).then((resp) => { 
-      const sliceCount = getFlowerSliceCountFromGardenID(Number(gardenId.value));
-      flowersGeneratedList.value = resp.data.flowers.slice(0, sliceCount);
-      flowersGeneratedList.value.forEach((f) => {
-        flowerGeneratedResult.push({id: f.id, name: f.name, description: f.description, url: getMediaPipe("images", f.id)})
-      })
-    });
-  });
+    generationDone.value = true;
+  } catch (error) {
+    generationError.value = error instanceof Error
+      ? error.message
+      : "Не удалось сгенерировать цветник";
+  } finally {
+    loading.value = false;
+  }
 };
 
 // Function to create and download a PDF
@@ -482,8 +506,15 @@ const createAndDownloadPdfWithLoading = async () => {
   loading.value = true;
   dialogVisibleGen.value = true;
   try {
-    await createAndDownloadPdf(gardenId.value, flowerGeneratedResult);
+    const pdfFlowers: FlowerGenerated[] = flowersGeneratedList.value.map((flower) => ({
+      id: flower.id,
+      name: flower.name,
+      description: flower.description,
+      url: getMediaPipe("images", flower.id),
+    }));
+    await createAndDownloadPdf(gardenId.value, pdfFlowers);
   } catch (error) {
+    generationError.value = "Не удалось создать PDF";
     console.error("Error creating PDF:", error);
   } finally {
     loading.value = false;
